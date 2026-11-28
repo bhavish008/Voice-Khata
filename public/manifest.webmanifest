@@ -1,0 +1,10 @@
+{
+  "name": "Voice Khata",
+  "short_name": "Voice Khata",
+  "description": "Udhaar ledger by voice for small shopkeepers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf5e9",
+  "theme_color": "#7a1b1b",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "voice-khata",
+  "version": "0.1.0",
+  "description": "Voice-first udhaar ledger for small shopkeepers in India — speak Hindi, Hinglish or English",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/parser.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

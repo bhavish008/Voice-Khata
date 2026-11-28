@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7a1b1b" />
+  <title>Voice Khata — बोलो, खाता लिखो</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">₹</span>
+      <div>
+        <h1>वॉइस खाता <small>Voice Khata</small></h1>
+        <p class="tag">बोलो, खाता लिखो — udhaar by voice</p>
+      </div>
+    </div>
+    <div class="toggles">
+      <button id="langBtn" class="chip" title="Recognition language">हिंदी</button>
+      <button id="speakBtn" class="chip on" title="Speak replies aloud" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Summary">
+      <div class="stat big"><span>कुल बाकी · Total due</span><strong id="totalDue">₹0</strong></div>
+      <div class="stat"><span>ग्राहक · Customers due</span><strong id="dueCount">0</strong></div>
+      <div class="stat"><span>आज वसूली · Collected today</span><strong id="todayCollected">₹0</strong></div>
+    </section>
+
+    <section class="voice">
+      <button id="micBtn" class="mic" aria-label="Tap and speak">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <p id="status" class="status">टैप करें और बोलें · Tap and speak</p>
+      <p id="transcript" class="transcript" aria-live="polite"></p>
+
+      <div id="reply" class="reply hidden" aria-live="assertive">
+        <p id="replyHi" class="reply-hi"></p>
+        <p id="replyEn" class="reply-en"></p>
+        <div class="reply-actions">
+          <span id="viaBadge" class="badge"></span>
+          <button id="undoBtn" class="link-btn">↩ गलत? Undo</button>
+        </div>
+      </div>
+
+      <form id="typeForm" class="type-form" autocomplete="off">
+        <input id="typeInput" placeholder="या लिखें… e.g. Ramesh ko 200 udhaar" aria-label="Type a command" />
+        <button type="submit">भेजो</button>
+      </form>
+      <div class="examples" id="examples" aria-label="Try an example">
+        <button>Ramesh ko 200 udhaar diye</button>
+        <button>सुनीता ने 300 रुपये दिए</button>
+        <button>Sharma ji ka hisaab batao</button>
+        <button>Pappu 500 ka saaman le gaya</button>
+        <button>sabka total batao</button>
+        <button>galat ho gaya, hata do</button>
+      </div>
+    </section>
+
+    <section class="ledger">
+      <div class="ledger-head">
+        <h2>खाते · Khatas</h2>
+        <input id="search" placeholder="खोजें / search" aria-label="Search customers" />
+      </div>
+      <ul id="customers" class="customers"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="aiBadge" class="badge"></span>
+    <button id="resetBtn" class="link-btn">Reset demo data</button>
+  </footer>
+
+  <dialog id="sheet" class="sheet">
+    <form method="dialog" class="sheet-close"><button aria-label="Close">✕</button></form>
+    <h3 id="sheetName"></h3>
+    <p id="sheetBal" class="sheet-bal"></p>
+    <div class="sheet-actions">
+      <input id="phoneInput" inputmode="tel" placeholder="WhatsApp number (optional)" />
+      <a id="waBtn" class="wa" target="_blank" rel="noopener">WhatsApp याद दिलाओ</a>
+      <button id="sayBalBtn" class="chip">🔊 बोलकर बताओ</button>
+    </div>
+    <ul id="history" class="history"></ul>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
